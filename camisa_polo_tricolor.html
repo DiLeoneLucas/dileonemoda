@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Camisa Polo Tricolor — Di Leone</title>
+
+    <!-- Metadados para pré-visualização do produto no WhatsApp -->
+    <meta property="og:title" content="Camisa Polo — Di Leone">
+    <meta property="og:description" content="Camisa Polo — € 69,00">
+    <meta property="og:image" content="https://TEU-DOMINIO.com/imagem/camisa%20(2).jpeg">
+    <meta property="og:url" content="https://TEU-DOMINIO.com/camisa-polo.html">
+    <meta property="og:type" content="product">
+    <link rel="icon" type="image/x-icon" href="imagem/icone/favicon.ico">
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Fontes -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+        :root {
+            --ivory: #eee8dc;
+            --cream: #f6f1e8;
+            --gold: #9a6c22;
+            --gold-light: #b58a42;
+            --brown: #5d4934;
+            --ink: #27231e;
+            --line: rgba(93, 73, 52, 0.22);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--ivory);
+            color: var(--ink);
+            font-family: "Montserrat", sans-serif;
+        }
+
+        .linen {
+            background-image:
+                radial-gradient(
+                    rgba(90, 70, 45, 0.07) 0.7px,
+                    transparent 0.8px
+                ),
+                radial-gradient(
+                    rgba(255, 255, 255, 0.55) 0.7px,
+                    transparent 0.8px
+                );
+            background-size: 5px 5px, 7px 7px;
+        }
+
+        h1,
+        h2,
+        h3,
+        .nav-link {
+            font-family: "Cormorant Garamond", serif;
+        }
+
+        .topbar {
+            background: #29251f;
+            color: #e9dfce;
+            padding: 0.45rem;
+            font-size: 0.72rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .navbar {
+            background: rgba(246, 241, 232, 0.97);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(8px);
+        }
+
+        .navbar-brand img {
+            width: 175px;
+            mix-blend-mode: multiply;
+        }
+
+        .nav-link {
+            color: var(--brown) !important;
+            font-size: 1.05rem;
+            margin: 0 0.35rem;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 0.5rem;
+            right: 0.5rem;
+            bottom: 0.1rem;
+            height: 1px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: 0.25s ease;
+        }
+
+        .nav-link:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* Seletor de idiomas */
+
+        .language-selector {
+            position: relative;
+            min-width: 190px;
+            margin-left: 0.5rem;
+        }
+
+        .language-button {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            width: 100%;
+            padding: 0.65rem 0.8rem;
+            border: 1px solid rgba(154, 108, 34, 0.4);
+            border-radius: 0;
+            background: transparent;
+            color: var(--brown);
+            font-family: "Montserrat", sans-serif;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .language-button:hover,
+        .language-button:focus-visible {
+            border-color: var(--gold);
+            outline: none;
+        }
+
+        .language-current,
+        .language-option {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .language-flag {
+            display: block;
+            width: 25px;
+            height: 18px;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .language-arrow {
+            font-size: 0.75rem;
+            transition: transform 0.2s ease;
+        }
+
+        .language-button[aria-expanded="true"] .language-arrow {
+            transform: rotate(180deg);
+        }
+
+        .language-options {
+            display: none;
+            position: absolute;
+            top: calc(100% + 4px);
+            right: 0;
+            left: 0;
+            z-index: 1050;
+            padding: 0.3rem 0;
+            background: var(--cream);
+            border: 1px solid rgba(154, 108, 34, 0.35);
+            box-shadow: 0 8px 20px rgba(39, 35, 30, 0.12);
+        }
+
+        .language-options.show {
+            display: block;
+        }
+
+        .language-option {
+            width: 100%;
+            padding: 0.7rem 0.8rem;
+            border: 0;
+            background: transparent;
+            color: var(--brown);
+            text-align: left;
+            font-family: "Montserrat", sans-serif;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .language-option:hover,
+        .language-option:focus-visible,
+        .language-option.active {
+            background: rgba(154, 108, 34, 0.1);
+            outline: none;
+        }
+
+        /* Produto */
+
+        .product-section {
+            padding: 6rem 0;
+        }
+
+        .breadcrumb {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.13em;
+        }
+
+        .breadcrumb a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        /* Galeria */
+
+        .product-gallery {
+            background: #ded5c6;
+            border: 1px solid rgba(93, 73, 52, 0.12);
+        }
+
+        .carousel-item {
+            aspect-ratio: 4 / 5;
+            background: #ded5c6;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 12%;
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            filter: invert(1);
+        }
+
+        .product-thumbnails {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin-top: 0.8rem;
+        }
+
+        .thumbnail {
+            width: 75px;
+            height: 90px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 1px solid rgba(93, 73, 52, 0.2);
+            opacity: 0.65;
+            transition: 0.25s ease;
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active {
+            opacity: 1;
+            border: 1px solid var(--gold);
+        }
+
+        /* Informações do produto */
+
+        .product-category {
+            color: var(--gold);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .product-title {
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            color: var(--brown);
+            font-weight: 500;
+            line-height: 0.85;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-subtitle {
+            color: #756858;
+            line-height: 1.9;
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        .product-price {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 2.2rem;
+            color: var(--brown);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Botão Comprar */
+
+        .product-buy-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 1px solid var(--gold);
+            background: var(--gold);
+            color: white;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-size: 0.75rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .product-buy-button:hover {
+            background: #765116;
+            border-color: #765116;
+            color: white;
+        }
+
+        .product-details {
+            border-top: 1px solid var(--line);
+            margin-top: 2rem;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--line);
+            font-size: 0.8rem;
+        }
+
+        .detail-label {
+            color: #857766;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .detail-value {
+            color: var(--brown);
+            text-align: right;
+        }
+
+        /* Descrição */
+
+        .description-section {
+            padding: 5rem 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .section-label {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .description-title {
+            color: var(--brown);
+            font-size: 3rem;
+            font-weight: 500;
+        }
+
+        .description-text {
+            color: #6d6254;
+            line-height: 2;
+        }
+
+        /* Rodapé */
+
+        footer {
+            background: #24211d;
+            color: #cfc5b6;
+            padding: 4rem 0 2rem;
+        }
+
+        footer h3 {
+            color: #efe5d4;
+            font-size: 1.8rem;
+        }
+
+        footer a {
+            color: #cfc5b6;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #d1ae69;
+        }
+
+        .footer-line {
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            margin-top: 3rem;
+            padding-top: 1.4rem;
+            font-size: 0.72rem;
+            color: #918778;
+        }
+
+        /* Modal de compra */
+
+        .modal-compra-content {
+            background: var(--cream);
+            color: var(--ink);
+            border: 1px solid rgba(154, 108, 34, 0.35);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .modal-compra-content .modal-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .modal-compra-content .modal-title {
+            color: var(--brown);
+            font-family: "Cormorant Garamond", serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .modal-compra-content .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-compra-descricao {
+            color: #756858;
+            text-align: center;
+            margin-bottom: 1.25rem;
+        }
+
+        /* Seletor de tamanho da camisa no modal */
+        .tamanho-label {
+            display: block;
+            margin-bottom: 0.65rem;
+            color: var(--brown);
+            text-align: center;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .tamanho-opcoes {
+            display: flex;
+            justify-content: center;
+            gap: 0.65rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .botao-tamanho {
+            min-width: 58px;
+            padding: 0.65rem 1rem;
+            border: 1px solid rgba(154, 108, 34, 0.5);
+            border-radius: 6px;
+            background: transparent;
+            color: var(--brown);
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .botao-tamanho:hover,
+        .botao-tamanho.selected {
+            border-color: var(--gold);
+            background: var(--gold);
+            color: #ffffff;
+        }
+
+        .botao-tamanho:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 3px;
+        }
+
+        .botao-compra {
+            display: block;
+            width: 100%;
+            padding: 0.9rem 1rem;
+            margin-bottom: 0.8rem;
+            border: 0;
+            border-radius: 6px;
+            color: white;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .botao-compra:last-child {
+            margin-bottom: 0;
+        }
+
+        .botao-compra:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .botao-paypal {
+            background: #003087;
+            color: #ffffff;
+        }
+
+        .botao-paypal:hover {
+            background: #001f5b;
+            color: #ffffff;
+        }
+
+        .botao-whatsapp {
+            background: #25d366;
+        }
+
+        .botao-whatsapp:hover {
+            background: #1fb85a;
+            color: white;
+        }
+
+        .botao-instagram {
+            background: linear-gradient(
+                45deg,
+                #feda75,
+                #fa7e1e,
+                #d62976,
+                #962fbf,
+                #4f5bd5
+            );
+        }
+
+        .botao-instagram:hover {
+            color: white;
+        }
+
+        @media (max-width: 991px) {
+            .product-section {
+                padding: 4rem 0;
+            }
+
+            .language-selector {
+                margin: 1rem 0 0;
+                max-width: 260px;
+            }
+
+            .language-options {
+                right: auto;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .navbar-brand img {
+                width: 145px;
+            }
+
+            .product-title {
+                font-size: 3.5rem;
+            }
+
+            .product-section {
+                padding: 3rem 0;
+            }
+
+            .thumbnail {
+                width: 65px;
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+
+<body class="linen">
+
+    <!-- Barra superior -->
+
+    <div class="topbar text-center">
+        <span data-i18n="topbar">
+            Elegancia italiana · tradición · autenticidad
+        </span>
+    </div>
+
+    <!-- Navegação -->
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container py-2">
+
+            <a class="navbar-brand" href="home.html">
+                <img src="logo-di-leone.png" alt="Di Leone Moda Italiana">
+            </a>
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNav"
+                aria-controls="mainNav"
+                aria-expanded="false"
+                aria-label="Abrir navegação"
+            >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html">
+                            <span data-i18n="nav.home">Inicio</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="colecoes.html">
+                            <span data-i18n="nav.collections">Colecciones</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html#essencia">
+                            <span data-i18n="nav.essence">La esencia</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html#contato">
+                            <span data-i18n="nav.contact">Contacto</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Seletor de idiomas -->
+
+                <div class="language-selector" id="languageSelector">
+
+                    <button
+                        type="button"
+                        class="language-button"
+                        id="languageButton"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-label="Seleccionar idioma"
+                    >
+                        <span class="language-current">
+                            <img
+                                id="currentLanguageFlag"
+                                class="language-flag"
+                                src="https://flagcdn.com/w40/es.png"
+                                alt=""
+                            >
+                            <span id="currentLanguageName">Español</span>
+                        </span>
+
+                        <span class="language-arrow" aria-hidden="true">▼</span>
+                    </button>
+
+                    <div class="language-options" id="languageOptions" role="menu">
+
+                        <button
+                            type="button"
+                            class="language-option"
+                            data-language="es"
+                            role="menuitem"
+                        >
+                            <img class="language-flag" src="https://flagcdn.com/w40/es.png" alt="">
+                            <span>Español</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="language-option"
+                            data-language="pt"
+                            role="menuitem"
+                        >
+                            <img class="language-flag" src="https://flagcdn.com/w40/br.png" alt="">
+                            <span>Português (Brasil)</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="language-option"
+                            data-language="en"
+                            role="menuitem"
+                        >
+                            <img class="language-flag" src="https://flagcdn.com/w40/gb.png" alt="">
+                            <span>English</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="language-option"
+                            data-language="it"
+                            role="menuitem"
+                        >
+                            <img class="language-flag" src="https://flagcdn.com/w40/it.png" alt="">
+                            <span>Italiano</span>
+                        </button>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Produto -->
+
+    <main>
+        <section class="product-section">
+            <div class="container">
+
+                <div class="row">
+                    <div class="col-12 mb-4">
+                        <div class="breadcrumb">
+                            <a href="home.html">
+                                <span data-i18n="breadcrumb.home">Inicio</span>
+                            </a>
+                            <span class="mx-2">/</span>
+                            <a href="colecoes.html">
+                                <span data-i18n="breadcrumb.collections">Colecciones</span>
+                            </a>
+                            <span class="mx-2">/</span>
+                            <span data-i18n="breadcrumb.product">Camisa Polo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-5 align-items-start">
+
+                    <!-- Galeria -->
+
+                    <div class="col-lg-7">
+
+                        <div
+                            id="productCarousel"
+                            class="carousel slide product-gallery"
+                            data-bs-ride="false"
+                        >
+                            <div class="carousel-inner">
+
+                                <div class="carousel-item active">
+                                    <img src="imagem/Tricolor/camisa_polo_tricolor_1.jpg" alt="Camisa Polo - Frente">
+                                </div>
+
+                                <div class="carousel-item">
+                                    <img src="imagem/Tricolor/camisa_polo_tricolor_2.jpg" alt="Camisa Polo - Detalhe">
+                                </div>
+
+                                <!-- Substitua pelos caminhos das imagens reais -->
+                                <div class="carousel-item">
+                                    <img src="imagem/Tricolor/camisa_polo_tricolor_3.jpg" alt="Camisa Polo - Costas">
+                                </div>
+
+                                <div class="carousel-item">
+                                    <img src="imagem/Tricolor/camisa_polo_tricolor_4.jpg" alt="Camisa Polo - Detalhes">
+                                </div>
+
+                            </div>
+
+                            <button
+                                class="carousel-control-prev"
+                                type="button"
+                                data-bs-target="#productCarousel"
+                                data-bs-slide="prev"
+                            >
+                                <span class="carousel-control-prev-icon"></span>
+                                <span class="visually-hidden" data-i18n="carousel.previous">Anterior</span>
+                            </button>
+
+                            <button
+                                class="carousel-control-next"
+                                type="button"
+                                data-bs-target="#productCarousel"
+                                data-bs-slide="next"
+                            >
+                                <span class="carousel-control-next-icon"></span>
+                                <span class="visually-hidden" data-i18n="carousel.next">Siguiente</span>
+                            </button>
+                        </div>
+
+                        <!-- Miniaturas -->
+
+                        <div class="product-thumbnails">
+
+                            <img
+                                src="imagem/Tricolor/camisa_polo_tricolor_1.jpg"
+                                class="thumbnail active"
+                                data-bs-target="#productCarousel"
+                                data-bs-slide-to="0"
+                                alt="Imagen 1"
+                            >
+
+                            <img
+                                src="imagem/Tricolor/camisa_polo_tricolor_2.jpg"
+                                class="thumbnail"
+                                data-bs-target="#productCarousel"
+                                data-bs-slide-to="1"
+                                alt="Imagen 2"
+                            >
+
+                            <img
+                                src="imagem/Tricolor/camisa_polo_tricolor_3.jpg"
+                                class="thumbnail"
+                                data-bs-target="#productCarousel"
+                                data-bs-slide-to="2"
+                                alt="Imagen 3"
+                            >
+
+                            <img
+                                src="imagem/Tricolor/camisa_polo_tricolor_4.jpg"
+                                class="thumbnail"
+                                data-bs-target="#productCarousel"
+                                data-bs-slide-to="3"
+                                alt="Imagen 4"
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <!-- Informações do produto -->
+
+                    <div class="col-lg-5">
+
+                        <div class="product-category">
+                            <span data-i18n="product.category">Colección Polo</span>
+                        </div>
+
+                        <h1 class="product-title">
+                            <span data-i18n="product.title">Camisa<br>Polo - Tricolor</span>
+                        </h1>
+
+                        <p class="product-subtitle">
+                            <span data-i18n="product.subtitle">
+                                100% algodón piqué. Polo de mangas cortas tradicionales (set-in), 2 botones al tono, cinta de refuerzo y acabado tricolor en el cuello, puños acanalados en las mangas, estructura con pequeñas aberturas laterales y costuras en los lados.<br><b>Cambios y devoluciones disponibles durante 15 días hábiles.</b>
+                            </span>
+                        </p>
+
+                        <div class="product-price">€ 69,00</div>
+
+                        <button
+                            id="buyButton"
+                            type="button"
+                            class="product-buy-button"
+                            data-bs-toggle="modal"
+                            data-bs-target="#modalCompra"
+                        >
+                            <span data-i18n="product.buy">Comprar</span>
+                        </button>
+
+                        <div class="product-details">
+
+                            <div class="detail-row">
+                                <span class="detail-label" data-i18n="details.category">Categoría</span>
+                                <span class="detail-value" data-i18n="details.categoryValue">Esenciales</span>
+                            </div>
+
+                            <div class="detail-row">
+                                <span class="detail-label" data-i18n="details.material">Material</span>
+                                <span class="detail-value" data-i18n="details.materialValue">100% Algodón Piqué</span>
+                            </div>
+
+                            <div class="detail-row">
+                                <span class="detail-label" data-i18n="details.fit">Corte</span>
+                                <span class="detail-value" data-i18n="details.fitValue">Regular</span>
+                            </div>
+
+                            <div class="detail-row">
+                                <span class="detail-label" data-i18n="details.origin">Origen</span>
+                                <span class="detail-value" data-i18n="details.originValue">Italia</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Descrição -->
+
+        <section class="description-section">
+            <div class="container">
+                <div class="row g-5">
+
+                    <div class="col-lg-4">
+                        <div class="section-label" data-i18n="description.label">La prenda</div>
+
+                        <h2 class="description-title">
+                            <span data-i18n="description.title">Elegancia<br>sin excesos.</span>
+                        </h2>
+                    </div>
+
+                    <div class="col-lg-7 offset-lg-1">
+
+                        <p class="description-text" data-i18n="description.text1">
+                            La Camisa Polo traduce la esencia de Di Leone en una prenda versátil y sofisticada.
+                        </p>
+
+                        <p class="description-text" data-i18n="description.text2">
+                            Inspirada en la sastrería italiana, su construcción prioriza líneas limpias, proporciones equilibradas y una estética que puede adaptarse tanto a ocasiones informales como formales.
+                        </p>
+
+                        <p class="description-text" data-i18n="description.text3">
+                            Combínala con prendas de sastrería, vaqueros u otras piezas de la colección Di Leone para crear diferentes combinaciones.
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+
+    <footer>
+        <div class="container">
+            <div class="row g-5">
+
+                <div class="col-lg-5">
+                    <img src="logo-di-leone.png" alt="Di Leone" style="width: 210px">
+
+                    <p class="mt-3" data-i18n="footer.description">
+                        Moda italiana, identidad y elegancia atemporal.
+                    </p>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <h3 data-i18n="footer.navigation">Navegación</h3>
+
+                    <div class="d-flex flex-column gap-2 mt-3">
+                        <a href="home.html" data-i18n="footer.home">Inicio</a>
+                        <a href="colecoes.html" data-i18n="footer.collections">Colecciones</a>
+                        <a href="home.html#essencia" data-i18n="footer.essence">La esencia</a>
+                        <a href="home.html#contato" data-i18n="footer.contact">Contacto</a>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-4">
+                    <h3 data-i18n="footer.contactTitle">Contacto</h3>
+
+                    <div class="mt-3">
+
+                        <p class="mb-2">
+                            📧
+                            <a href="mailto:sildileonegenta@hotmail.com">
+                                sildileonegenta@hotmail.com
+                            </a>
+                        </p>
+
+                        <p class="mb-2">
+                            📱
+                            <a
+                                href="https://wa.me/34667832422"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >WhatsApp</a>
+                        </p>
+
+                        <p class="mb-2">
+                            📍
+                            <span data-i18n="footer.location">Vitoria-Gasteiz - España</span>
+                        </p>
+
+                        <p class="mb-0">
+                            ◎
+                            <a
+                                href="https://www.instagram.com/dileone_modaitaliana/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >Instagram</a>
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-line">
+                © 2026 Di Leone Moda Italiana.
+                <span data-i18n="footer.rights">Todos los derechos reservados.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de compra -->
+
+    <div
+        class="modal fade"
+        id="modalCompra"
+        tabindex="-1"
+        aria-labelledby="modalCompraLabel"
+        aria-hidden="true"
+    >
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-compra-content">
+
+                <div class="modal-header">
+                    <h5
+                        class="modal-title"
+                        id="modalCompraLabel"
+                        data-i18n="purchase.title"
+                    >
+                        ¿Cómo deseas comprar?
+                    </h5>
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar"
+                    ></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <!-- Seleção do tamanho: apenas uma opção pode ficar selecionada -->
+                    <label class="tamanho-label" data-i18n="purchase.sizeLabel">Selecione o tamanho:</label>
+<div class="tamanho-opcoes" role="group" aria-label="Tamanho da camisa" id="shirtSizeOptions">
+    <button type="button" class="botao-tamanho" data-size="S" aria-pressed="false">S</button>
+    <button type="button" class="botao-tamanho" data-size="M" aria-pressed="false">M</button>
+    <button type="button" class="botao-tamanho" data-size="L" aria-pressed="false">L</button>
+    <button type="button" class="botao-tamanho" data-size="XL" aria-pressed="false">XL</button>
+    <button type="button" class="botao-tamanho" data-size="XXL" aria-pressed="false">XXL</button>
+</div>
+
+                    <p class="modal-compra-descricao" data-i18n="purchase.description">
+                        Elige una de las siguientes opciones:
+                    </p>
+
+                    <!-- WhatsApp -->
+
+                    <a
+                        id="whatsappBuyButton"
+                        class="botao-compra botao-whatsapp"
+                        href="https://wa.me/34667832422"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <span data-i18n="purchase.whatsapp">Comprar por WhatsApp</span>
+                    </a>
+
+                    <!-- Instagram -->
+
+                    <a
+                        id="instagramBuyButton"
+                        class="botao-compra botao-instagram"
+                        href="https://www.instagram.com/dileone_modaitaliana/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <span data-i18n="purchase.instagram">Comprar por Instagram</span>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /*
+         * CONFIGURAÇÃO DO PRODUTO
+         *
+         * Substitua o domínio de exemplo depois de publicar a página.
+         */
+
+        const productName = "Camisa Polo Tricolor — Di Leone";
+        const productPrice = "€ 69,00";
+        const whatsappNumber = "34667832422";
+        const productUrl = "https://TEU-DOMINIO.com/camisa-polo.html";
+        const instagramUrl = "https://www.instagram.com/dileone_modaitaliana/";
+
+        /*
+         * CONFIGURAÇÃO DO PAYPAL (OPCIONAL)
+         *
+         * Se adicionar um botão com id="paypalModalLink" no modal,
+         * ele receberá automaticamente este link.
+         */
+
+        const paypalPaymentLink = "COLOQUE_SEU_LINK_PAYPAL_AQUI";
+        const paypalLinkElement = document.getElementById("paypalModalLink");
+
+        if (paypalLinkElement) {
+            paypalLinkElement.href = paypalPaymentLink;
+        }
+
+        /*
+         * MINIATURAS DO CARROSSEL
+         */
+
+        const carousel = document.getElementById("productCarousel");
+        const thumbnails = document.querySelectorAll(".thumbnail");
+
+        carousel.addEventListener("slid.bs.carousel", function (event) {
+            thumbnails.forEach(function (thumbnail) {
+                thumbnail.classList.remove("active");
+            });
+
+            if (thumbnails[event.to]) {
+                thumbnails[event.to].classList.add("active");
+            }
+        });
+
+        thumbnails.forEach(function (thumbnail) {
+            thumbnail.addEventListener("click", function () {
+                thumbnails.forEach(function (item) {
+                    item.classList.remove("active");
+                });
+
+                thumbnail.classList.add("active");
+            });
+        });
+
+        /*
+         * TRADUÇÕES
+         */
+
+        const translations = {
+            es: {
+                title: "Camisa Polo Tricolor — Di Leone",
+                topbar: "Elegancia italiana · tradición · autenticidad",
+
+                nav: {
+                    home: "Inicio",
+                    collections: "Colecciones",
+                    essence: "La esencia",
+                    contact: "Contacto"
+                },
+
+                breadcrumb: {
+                    home: "Inicio",
+                    collections: "Colecciones",
+                    product: "Camisa Polo"
+                },
+
+                product: {
+                    category: "Colección Esenciales",
+                    title: "Camisa<br>Polo Tricolor",
+                    subtitle: "100% algodón piqué. Polo de mangas cortas tradicionales (set-in), 2 botones al tono, cinta de refuerzo y acabado tricolor en el cuello, puños acanalados en las mangas, estructura con pequeñas aberturas laterales y costuras en los lados. <br><b>Cambios y devoluciones disponibles durante 15 días hábiles.</b>",
+                    buy: "Comprar"
+                },
+
+                purchase: {
+                    title: "¿Cómo deseas comprar?",
+                    description: "Elige una de las siguientes opciones:",
+                    sizeLabel: "Selecciona la talla:",
+                    sizeRequired: "Por favor, selecciona una talla antes de continuar.",
+                    paypal: "Pagar con PayPal — € 69,00",
+                    whatsapp: "Comprar por WhatsApp",
+                    instagram: "Comprar por Instagram"
+                },
+
+                details: {
+                    category: "Categoría",
+                    categoryValue: "Esenciales",
+                    material: "Material",
+                    materialValue: "100% Algodón Piqué",
+                    fit: "Corte",
+                    fitValue: "Regular",
+                    origin: "Origen",
+                    originValue: "Italia"
+                },
+
+                description: {
+                    label: "La prenda",
+                    title: "Elegancia<br>sin excesos.",
+                    text1: "La Camisa Polo traduce la esencia de Di Leone en una prenda versátil y sofisticada.",
+                    text2: "Inspirada en la sastrería italiana, su construcción prioriza líneas limpias, proporciones equilibradas y una estética que puede adaptarse tanto a ocasiones informales como formales.",
+                    text3: "Combínala con prendas de sastrería, vaqueros u otras piezas de la colección Di Leone para crear diferentes combinaciones."
+                },
+
+                footer: {
+                    description: "Moda italiana, identidad y elegancia atemporal.",
+                    navigation: "Navegación",
+                    home: "Inicio",
+                    collections: "Colecciones",
+                    essence: "La esencia",
+                    contact: "Contacto",
+                    contactTitle: "Contacto",
+                    location: "Vitoria-Gasteiz - España",
+                    rights: "Todos los derechos reservados."
+                },
+
+                carousel: {
+                    previous: "Anterior",
+                    next: "Siguiente"
+                }
+            },
+
+            pt: {
+                title: "Camisa Polo Tricolor — Di Leone",
+                topbar: "Elegância italiana · tradição · autenticidade",
+
+                nav: {
+                    home: "Início",
+                    collections: "Coleções",
+                    essence: "A essência",
+                    contact: "Contato"
+                },
+
+                breadcrumb: {
+                    home: "Início",
+                    collections: "Coleções",
+                    product: "Camisa Polo"
+                },
+
+                product: {
+                    category: "Coleção Essenciais",
+                    title: "Camisa<br>Polo Tricolor",
+                    subtitle: "100% algodão piquet. Polo de mangas curtas tradicionais (set-in), 2 botões no mesmo tom, fita de reforço e acabamento tricolor na gola, punhos canelados nas mangas, estrutura com pequenas aberturas laterais e costuras nos lados.<br><b>Trocas e devoluções em 15 dias úteis.</b>",
+                    buy: "Comprar"
+                },
+
+                purchase: {
+                    title: "Como deseja comprar?",
+                    description: "Escolha uma das opções abaixo:",
+                    sizeLabel: "Selecione o tamanho:",
+                    sizeRequired: "Por favor, selecione um tamanho antes de continuar.",
+                    paypal: "Pagar com PayPal — € 69,00",
+                    whatsapp: "Comprar pelo WhatsApp",
+                    instagram: "Comprar pelo Instagram"
+                },
+
+                details: {
+                    category: "Categoria",
+                    categoryValue: "Essenciais",
+                    material: "Material",
+                    materialValue: "100% Algodão Piquet",
+                    fit: "Modelagem",
+                    fitValue: "Regular",
+                    origin: "Origem",
+                    originValue: "Itália"
+                },
+
+                description: {
+                    label: "A peça",
+                    title: "Elegância<br>sem excessos.",
+                    text1: "A Camisa Polo traduz a essência da Di Leone em uma peça versátil e sofisticada.",
+                    text2: "Inspirada na alfaiataria italiana, sua construção privilegia linhas limpas, proporções equilibradas e uma estética que pode transitar entre ocasiões casuais e formais.",
+                    text3: "Combine com peças de alfaiataria, jeans ou outras peças da coleção Di Leone para criar diferentes composições."
+                },
+
+                footer: {
+                    description: "Moda italiana, identidade e elegância atemporal.",
+                    navigation: "Navegação",
+                    home: "Início",
+                    collections: "Coleções",
+                    essence: "A essência",
+                    contact: "Contato",
+                    contactTitle: "Contato",
+                    location: "Vitoria-Gasteiz - Espanha",
+                    rights: "Todos os direitos reservados."
+                },
+
+                carousel: {
+                    previous: "Anterior",
+                    next: "Próxima"
+                }
+            },
+
+            en: {
+                title: "Polo Shirt Tricolour — Di Leone",
+                topbar: "Italian elegance · tradition · authenticity",
+
+                nav: {
+                    home: "Home",
+                    collections: "Collections",
+                    essence: "The essence",
+                    contact: "Contact"
+                },
+
+                breadcrumb: {
+                    home: "Home",
+                    collections: "Collections",
+                    product: "Polo Shirt"
+                },
+
+                product: {
+                    category: "Essentials Collection",
+                    title: "Polo Tricolour<br>Shirt",
+                    subtitle: "100% piqué cotton. Traditional set-in short sleeve polo shirt, 2 tone-on-tone buttons, reinforcing neck tape and tricolor trim on the collar, ribbed sleeve cuffs, structured fit with small side vents and side seams.<br><b>Returns and exchanges available within 15 business days.</b>",
+                    buy: "Buy"
+                },
+
+                purchase: {
+                    title: "How would you like to buy?",
+                    description: "Choose one of the following options:",
+                    sizeLabel: "Select a size:",
+                    sizeRequired: "Please select a size before continuing.",
+                    paypal: "Pay with PayPal — € 69.00",
+                    whatsapp: "Buy via WhatsApp",
+                    instagram: "Buy via Instagram"
+                },
+
+                details: {
+                    category: "Category",
+                    categoryValue: "Essentials",
+                    material: "Material",
+                    materialValue: "100% Piqué Cotton",
+                    fit: "Fit",
+                    fitValue: "Regular",
+                    origin: "Origin",
+                    originValue: "Italy"
+                },
+
+                description: {
+                    label: "The piece",
+                    title: "Elegance<br>without excess.",
+                    text1: "The Polo Shirt embodies the essence of Di Leone in a versatile and sophisticated piece.",
+                    text2: "Inspired by Italian tailoring, its construction prioritizes clean lines, balanced proportions and an aesthetic that transitions effortlessly between casual and formal occasions.",
+                    text3: "Pair it with tailoring pieces, jeans or other items from the Di Leone collection to create different looks."
+                },
+
+                footer: {
+                    description: "Italian fashion, identity and timeless elegance.",
+                    navigation: "Navigation",
+                    home: "Home",
+                    collections: "Collections",
+                    essence: "The essence",
+                    contact: "Contact",
+                    contactTitle: "Contact",
+                    location: "Vitoria-Gasteiz - Spain",
+                    rights: "All rights reserved."
+                },
+
+                carousel: {
+                    previous: "Previous",
+                    next: "Next"
+                }
+            },
+
+            it: {
+                title: "Camicia Polo Tricolore — Di Leone",
+                topbar: "Eleganza italiana · tradizione · autenticità",
+
+                nav: {
+                    home: "Home",
+                    collections: "Collezioni",
+                    essence: "L'essenza",
+                    contact: "Contatti"
+                },
+
+                breadcrumb: {
+                    home: "Home",
+                    collections: "Collezioni",
+                    product: "Camicia Polo"
+                },
+
+                product: {
+                    category: "Collezione Essenziali",
+                    title: "Camicia<br>Polo Tricolore",
+                    subtitle: "100% cotone piqué. Polo a maniche corte tradizionali (a giro), 2 bottoni tono su tono, fettuccia di rinforzo e rifinitura tricolore sul colletto, polsini a costine sulle maniche, struttura con piccoli spacchi laterali e cuciture ai fianchi.<br><b>Cambi e resi disponibili entro 15 giorni lavorativi.</b>",
+                    buy: "Acquista"
+                },
+
+                purchase: {
+                    title: "Come desideri acquistare?",
+                    description: "Scegli una delle seguenti opzioni:",
+                    sizeLabel: "Seleziona la taglia:",
+                    sizeRequired: "Seleziona una taglia prima di continuare.",
+                    paypal: "Paga con PayPal — € 69,00",
+                    whatsapp: "Acquista tramite WhatsApp",
+                    instagram: "Acquista tramite Instagram"
+                },
+
+                details: {
+                    category: "Categoria",
+                    categoryValue: "Essenziali",
+                    material: "Materiale",
+                    materialValue: "100% Cotone Piqué",
+                    fit: "Vestibilità",
+                    fitValue: "Regular",
+                    origin: "Origine",
+                    originValue: "Italia"
+                },
+
+                description: {
+                    label: "Il capo",
+                    title: "Eleganza<br>senza eccessi.",
+                    text1: "La Camicia Polo esprime l'essenza di Di Leone in un capo versatile e sofisticato.",
+                    text2: "Ispirata alla sartoria italiana, la sua costruzione privilegia linee pulite, proporzioni equilibrate e un'estetica capace di adattarsi a occasioni casual e formali.",
+                    text3: "Abbinala a capi sartoriali, jeans o ad altri pezzi della collezione Di Leone per creare diverse combinazioni."
+                },
+
+                footer: {
+                    description: "Moda italiana, identità ed eleganza senza tempo.",
+                    navigation: "Navigazione",
+                    home: "Home",
+                    collections: "Collezioni",
+                    essence: "L'essenza",
+                    contact: "Contatti",
+                    contactTitle: "Contatti",
+                    location: "Vitoria-Gasteiz - Spagna",
+                    rights: "Tutti i diritti riservati."
+                },
+
+                carousel: {
+                    previous: "Precedente",
+                    next: "Successiva"
+                }
+            }
+        };
+
+        /*
+         * TRADUÇÃO POR CAMINHO
+         */
+
+        function getTranslation(object, path) {
+            return path.split(".").reduce(function (result, key) {
+                return result && result[key];
+            }, object);
+        }
+
+        /*
+         * CONFIGURAÇÃO DE BANDEIRAS
+         */
+
+        const languageInfo = {
+            es: {
+                name: "Español",
+                flag: "https://flagcdn.com/w40/es.png"
+            },
+            pt: {
+                name: "Português (Brasil)",
+                flag: "https://flagcdn.com/w40/br.png"
+            },
+            en: {
+                name: "English",
+                flag: "https://flagcdn.com/w40/gb.png"
+            },
+            it: {
+                name: "Italiano",
+                flag: "https://flagcdn.com/w40/it.png"
+            }
+        };
+
+        /*
+         * MENSAGEM DE WHATSAPP
+         */
+
+        const whatsappButton = document.getElementById("whatsappBuyButton");
+        const sizeButtons = document.querySelectorAll(".botao-tamanho");
+        let selectedShirtSize = "";
+
+        // Permite selecionar somente um tamanho por vez.
+        sizeButtons.forEach(function (button) {
+            button.addEventListener("click", function () {
+                selectedShirtSize = button.dataset.size;
+
+                sizeButtons.forEach(function (option) {
+                    const isSelected = option === button;
+                    option.classList.toggle("selected", isSelected);
+                    option.setAttribute("aria-pressed", String(isSelected));
+                });
+            });
+        });
+
+        function getSelectedSizeLine(language) {
+            const labels = {
+                "pt-BR": "Tamanho: ",
+                "en": "Size: ",
+                "it": "Taglia: ",
+                "es": "Talla: "
+            };
+
+            return (labels[language] || labels.es) + selectedShirtSize + "\n";
+        }
+
+        function createWhatsAppMessage() {
+            const language = document.documentElement.lang;
+
+            if (language === "pt-BR") {
+                return (
+                    "Boa tarde! Gostaria de comprar esta camisa.\n\n" +
+                    "Produto: " + productName + "\n" +
+                    getSelectedSizeLine(language) +
+                    "Preço: " + productPrice + "\n" +
+                    "Link do produto: " + productUrl
+                );
+            }
+
+            if (language === "en") {
+                return (
+                    "Good afternoon! I would like to buy this shirt.\n\n" +
+                    "Product: " + productName + "\n" +
+                    getSelectedSizeLine(language) +
+                    "Price: " + productPrice + "\n" +
+                    "Product link: " + productUrl
+                );
+            }
+
+            if (language === "it") {
+                return (
+                    "Buon pomeriggio! Vorrei acquistare questa camicia.\n\n" +
+                    "Prodotto: " + productName + "\n" +
+                    getSelectedSizeLine(language) +
+                    "Prezzo: " + productPrice + "\n" +
+                    "Link del prodotto: " + productUrl
+                );
+            }
+
+            return (
+                "¡Buenas tardes! Me gustaría comprar esta camisa.\n\n" +
+                "Producto: " + productName + "\n" +
+                getSelectedSizeLine(language) +
+                "Precio: " + productPrice + "\n" +
+                "Enlace del producto: " + productUrl
+            );
+        }
+
+        function updateWhatsAppLink() {
+            return (
+                "https://wa.me/" +
+                whatsappNumber +
+                "?text=" +
+                encodeURIComponent(createWhatsAppMessage())
+            );
+        }
+
+        function refreshWhatsAppLink() {
+            whatsappButton.href = updateWhatsAppLink();
+        }
+
+        whatsappButton.addEventListener("click", function (event) {
+            event.preventDefault();
+
+            if (!selectedShirtSize) {
+                const language = document.documentElement.lang;
+                const messages = {
+                    "pt-BR": "Por favor, selecione um tamanho antes de continuar.",
+                    "en": "Please select a size before continuing.",
+                    "it": "Seleziona una taglia prima di continuare.",
+                    "es": "Por favor, selecciona una talla antes de continuar."
+                };
+                alert(messages[language] || messages.es);
+                return;
+            }
+
+            window.open(
+                updateWhatsAppLink(),
+                "_blank",
+                "noopener,noreferrer"
+            );
+        });
+
+        /*
+         * MENSAGEM DE COMPRA PARA INSTAGRAM
+         *
+         * O Instagram não permite preencher automaticamente
+         * o texto do Direct por um link comum.
+         *
+         * Este recurso copia a mensagem e abre o perfil.
+         */
+
+        const instagramButton = document.getElementById("instagramBuyButton");
+
+        function createInstagramMessage() {
+            const language = document.documentElement.lang;
+
+            if (language === "pt-BR") {
+                return (
+                    "Olá! Gostaria de comprar este produto.\n\n" +
+                    "Produto: " + productName + "\n" +
+                    "Preço: " + productPrice + "\n" +
+                    "Link do produto: " + productUrl
+                );
+            }
+
+            if (language === "en") {
+                return (
+                    "Hello! I would like to buy this product.\n\n" +
+                    "Product: " + productName + "\n" +
+                    "Price: " + productPrice + "\n" +
+                    "Product link: " + productUrl
+                );
+            }
+
+            if (language === "it") {
+                return (
+                    "Ciao! Vorrei acquistare questo prodotto.\n\n" +
+                    "Prodotto: " + productName + "\n" +
+                    "Prezzo: " + productPrice + "\n" +
+                    "Link del prodotto: " + productUrl
+                );
+            }
+
+            return (
+                "¡Hola! Me gustaría comprar este producto.\n\n" +
+                "Producto: " + productName + "\n" +
+                "Precio: " + productPrice + "\n" +
+                "Enlace del producto: " + productUrl
+            );
+        }
+
+        instagramButton.addEventListener("click", async function (event) {
+            event.preventDefault();
+
+            const message = createInstagramMessage();
+
+            /*
+             * Abre o perfil diretamente após o clique do usuário.
+             */
+            window.open(
+                instagramUrl,
+                "_blank",
+                "noopener,noreferrer"
+            );
+
+            /*
+             * Copia a mensagem para que o cliente possa colá-la
+             * manualmente no Direct do Instagram.
+             */
+            try {
+                await navigator.clipboard.writeText(message);
+
+                const language = document.documentElement.lang;
+
+                const confirmation = {
+                    "pt-BR": "Mensagem de compra copiada! Abra o Direct do Instagram e cole a mensagem.",
+                    "en": "Purchase message copied! Open Instagram Direct and paste the message.",
+                    "it": "Messaggio di acquisto copiato! Apri i Direct di Instagram e incolla il messaggio.",
+                    "es": "¡Mensaje de compra copiado! Abre el Direct de Instagram y pega el mensaje."
+                };
+
+                alert(confirmation[language] || confirmation.es);
+
+            } catch (error) {
+                const language = document.documentElement.lang;
+
+                const warning = {
+                    "pt-BR": "O Instagram foi aberto, mas não foi possível copiar a mensagem automaticamente. Verifique as permissões do navegador.",
+                    "en": "Instagram has opened, but the message could not be copied automatically. Check your browser permissions.",
+                    "it": "Instagram è stato aperto, ma non è stato possibile copiare automaticamente il messaggio. Controlla i permessi del browser.",
+                    "es": "Instagram está abierto, pero no se pudo copiar el mensaje automáticamente. Comprueba los permisos del navegador."
+                };
+
+                alert(warning[language] || warning.es);
+            }
+        });
+
+        // Ao fechar o modal, limpa a seleção para uma nova compra.
+        document.getElementById("modalCompra").addEventListener("hidden.bs.modal", function () {
+            selectedShirtSize = "";
+            sizeButtons.forEach(function (button) {
+                button.classList.remove("selected");
+                button.setAttribute("aria-pressed", "false");
+            });
+        });
+
+        /*
+         * SELETOR DE IDIOMAS
+         */
+
+        const languageSelector = document.getElementById("languageSelector");
+        const languageButton = document.getElementById("languageButton");
+        const languageOptions = document.getElementById("languageOptions");
+        const languageOptionButtons = document.querySelectorAll(".language-option");
+
+        function changeLanguage(language) {
+            const selectedLanguage = translations[language] ? language : "es";
+            const dictionary = translations[selectedLanguage];
+            const languageData = languageInfo[selectedLanguage];
+
+            document.documentElement.lang =
+                selectedLanguage === "pt" ? "pt-BR" : selectedLanguage;
+
+            document.querySelectorAll("[data-i18n]").forEach(function (element) {
+                const value = getTranslation(dictionary, element.dataset.i18n);
+
+                if (value !== undefined) {
+                    element.innerHTML = value;
+                }
+            });
+
+            document.title = dictionary.title;
+
+            document.getElementById("currentLanguageFlag").src = languageData.flag;
+            document.getElementById("currentLanguageName").textContent = languageData.name;
+
+            languageOptionButtons.forEach(function (option) {
+                const isActive = option.dataset.language === selectedLanguage;
+
+                option.classList.toggle("active", isActive);
+                option.setAttribute("aria-checked", String(isActive));
+            });
+
+            try {
+                localStorage.setItem("diLeoneLanguage", selectedLanguage);
+            } catch (error) {
+                // A página funciona mesmo se o armazenamento estiver indisponível.
+            }
+
+            refreshWhatsAppLink();
+        }
+
+        function closeLanguageMenu() {
+            languageOptions.classList.remove("show");
+            languageButton.setAttribute("aria-expanded", "false");
+        }
+
+        languageButton.addEventListener("click", function () {
+            const isOpen = languageOptions.classList.contains("show");
+
+            languageOptions.classList.toggle("show", !isOpen);
+            languageButton.setAttribute("aria-expanded", String(!isOpen));
+        });
+
+        languageOptionButtons.forEach(function (option) {
+            option.addEventListener("click", function () {
+                changeLanguage(option.dataset.language);
+                closeLanguageMenu();
+                languageButton.focus();
+            });
+        });
+
+        document.addEventListener("click", function (event) {
+            if (!languageSelector.contains(event.target)) {
+                closeLanguageMenu();
+            }
+        });
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                closeLanguageMenu();
+            }
+        });
+
+        /*
+         * IDIOMA INICIAL
+         *
+         * Espanhol para novos visitantes.
+         * A preferência salva anteriormente será mantida.
+         */
+
+        let savedLanguage = "es";
+
+        try {
+            savedLanguage = localStorage.getItem("diLeoneLanguage") || "es";
+        } catch (error) {
+            savedLanguage = "es";
+        }
+
+        changeLanguage(savedLanguage);
+    </script>
+
+</body>
+</html>
+```[cite: 2]
+
+<ElicitationsGroup message="Se mesmo após colar o código o problema continuar:">
+  <Elicitation label="Ainda não abre" query="Colei o código atualizado, mas o menu de idiomas ainda não abre ao clicar. O que pode estar acontecendo?"/>
+  <Elicitation label="Erro no console" query="Apareceu uma mensagem de erro no Console do navegador. Posso te mostrar qual é?"/>
+</ElicitationsGroup>

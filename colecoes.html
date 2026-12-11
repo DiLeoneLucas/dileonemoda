@@ -1,0 +1,1184 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Di Leone — Colecciones</title>
+    <link rel="icon" type="image/x-icon" href="imagem/icone/favicon.ico">
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Fontes -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+        :root {
+            --ivory: #eee8dc;
+            --cream: #f6f1e8;
+            --gold: #9a6c22;
+            --gold-light: #b58a42;
+            --brown: #5d4934;
+            --ink: #27231e;
+            --line: rgba(93, 73, 52, 0.22);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--ivory);
+            color: var(--ink);
+            font-family: "Montserrat", sans-serif;
+        }
+
+        /* Textura */
+
+        .linen {
+            background-color: var(--ivory);
+            background-image:
+                radial-gradient(
+                    rgba(90, 70, 45, 0.07) 0.7px,
+                    transparent 0.8px
+                ),
+                radial-gradient(
+                    rgba(255, 255, 255, 0.55) 0.7px,
+                    transparent 0.8px
+                );
+            background-size: 5px 5px, 7px 7px;
+        }
+
+        /* Tipografia */
+
+        h1,
+        h2,
+        h3,
+        .nav-link {
+            font-family: "Cormorant Garamond", serif;
+        }
+
+        /* Barra superior */
+
+        .topbar {
+            background: #29251f;
+            color: #e9dfce;
+            padding: 0.45rem;
+            font-size: 0.72rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        /* Navegação */
+
+        .navbar {
+            background: rgba(246, 241, 232, 0.97);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(8px);
+        }
+
+        .navbar-brand img {
+            width: 175px;
+            mix-blend-mode: multiply;
+        }
+
+        .nav-link {
+            color: var(--brown) !important;
+            font-size: 1.05rem;
+            margin: 0 0.35rem;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 0.5rem;
+            right: 0.5rem;
+            bottom: 0.1rem;
+            height: 1px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: 0.25s ease;
+        }
+
+        .nav-link:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* Seletor personalizado de idiomas */
+
+        .language-selector {
+            position: relative;
+            min-width: 190px;
+            margin-left: 0.5rem;
+        }
+
+        .language-button {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            width: 100%;
+            padding: 0.65rem 0.8rem;
+            border: 1px solid rgba(154, 108, 34, 0.4);
+            border-radius: 0;
+            background: transparent;
+            color: var(--brown);
+            font-family: "Montserrat", sans-serif;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .language-button:hover,
+        .language-button:focus-visible {
+            border-color: var(--gold);
+            outline: none;
+        }
+
+        .language-current,
+        .language-option {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .language-flag {
+            display: block;
+            width: 25px;
+            height: 18px;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .language-arrow {
+            font-size: 0.75rem;
+            transition: transform 0.2s ease;
+        }
+
+        .language-button[aria-expanded="true"] .language-arrow {
+            transform: rotate(180deg);
+        }
+
+        .language-options {
+            display: none;
+            position: absolute;
+            top: calc(100% + 4px);
+            right: 0;
+            left: 0;
+            z-index: 1050;
+            padding: 0.3rem 0;
+            background: var(--cream);
+            border: 1px solid rgba(154, 108, 34, 0.35);
+            box-shadow: 0 8px 20px rgba(39, 35, 30, 0.12);
+        }
+
+        .language-options.show {
+            display: block;
+        }
+
+        .language-option {
+            width: 100%;
+            padding: 0.7rem 0.8rem;
+            border: 0;
+            background: transparent;
+            color: var(--brown);
+            text-align: left;
+            font-family: "Montserrat", sans-serif;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .language-option:hover,
+        .language-option:focus-visible,
+        .language-option.active {
+            background: rgba(154, 108, 34, 0.1);
+            outline: none;
+        }
+
+        /* Introdução */
+
+        .intro {
+            padding: 7rem 0 4rem;
+            text-align: center;
+        }
+
+        .eyebrow {
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--gold);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .intro h1 {
+            font-size: clamp(3.5rem, 7vw, 6.5rem);
+            font-weight: 500;
+            color: var(--brown);
+            line-height: 0.85;
+            margin: 1rem 0 1.5rem;
+        }
+
+        .intro p {
+            max-width: 650px;
+            margin: auto;
+            color: #6d6254;
+            line-height: 1.9;
+        }
+
+        /* Filtros */
+
+        .filters {
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            padding: 1rem 0;
+            margin-bottom: 4rem;
+        }
+
+        .filter-btn {
+            border: none;
+            background: transparent;
+            color: #6d6254;
+            font-size: 0.74rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 0.65rem 1rem;
+            transition: 0.25s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            color: var(--gold);
+        }
+
+        /* Cartões dos produtos */
+
+        .product-card {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .product-image {
+            position: relative;
+            background: #ded5c6;
+            overflow: hidden;
+            aspect-ratio: 4 / 5;
+            border: 1px solid rgba(93, 73, 52, 0.12);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.035);
+        }
+
+        /* Número do produto */
+
+        .product-number {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            color: var(--gold);
+            font-family: "Cormorant Garamond", serif;
+            font-size: 1.3rem;
+            z-index: 2;
+        }
+
+        /* Etiqueta */
+
+        .product-tag {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(246, 241, 232, 0.88);
+            color: var(--brown);
+            font-size: 0.62rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 0.4rem 0.55rem;
+            z-index: 2;
+        }
+
+        /* Informações */
+
+        .product-info {
+            padding: 1rem 0 2.5rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.55rem;
+            font-weight: 500;
+            margin: 0;
+            color: var(--brown);
+        }
+
+        .category {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: #887966;
+            margin: 0.35rem 0 0.55rem;
+        }
+
+        .price {
+            font-size: 0.86rem;
+            color: #5f5141;
+        }
+
+        /* Rodapé */
+
+        footer {
+            background: #24211d;
+            color: #cfc5b6;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        footer h3 {
+            color: #efe5d4;
+            font-size: 1.8rem;
+        }
+
+        footer a {
+            color: #cfc5b6;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #d1ae69;
+        }
+
+        .footer-line {
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            margin-top: 3rem;
+            padding-top: 1.4rem;
+            font-size: 0.72rem;
+            color: #918778;
+        }
+
+        /* Responsividade */
+
+        @media (max-width: 991px) {
+            .language-selector {
+                margin: 1rem 0 0;
+                max-width: 260px;
+            }
+
+            .language-options {
+                right: auto;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .navbar-brand img {
+                width: 145px;
+            }
+
+            .intro {
+                padding: 5rem 1rem 3rem;
+            }
+
+            .filter-btn {
+                padding: 0.5rem 0.55rem;
+                font-size: 0.65rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="linen">
+
+    <!-- Barra superior -->
+
+    <div class="topbar text-center">
+        <span data-i18n="topbar">
+            Elegancia italiana · tradición · autenticidad
+        </span>
+    </div>
+
+    <!-- Navegação -->
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container py-2">
+
+            <a class="navbar-brand" href="home.html">
+                <img
+                    src="logo-di-leone.png"
+                    alt="Di Leone Moda Italiana"
+                >
+            </a>
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNav"
+                aria-controls="mainNav"
+                aria-expanded="false"
+                aria-label="Abrir navegación"
+            >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html">
+                            <span data-i18n="nav.home">Inicio</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="colecoes.html">
+                            <span data-i18n="nav.collections">Colecciones</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html#essencia">
+                            <span data-i18n="nav.essence">La esencia</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html#contato">
+                            <span data-i18n="nav.contact">Contacto</span>
+                        </a>
+                    </li>
+
+                </ul>
+
+                <!-- Seletor de idioma com bandeiras -->
+
+                <div class="language-selector" id="languageSelector">
+
+                    <button
+                        type="button"
+                        class="language-button"
+                        id="languageButton"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-label="Seleccionar idioma"
+                    >
+                        <span class="language-current">
+
+                            <img
+                                id="currentLanguageFlag"
+                                class="language-flag"
+                                src="https://flagcdn.com/w40/es.png"
+                                alt=""
+                            >
+
+                            <span id="currentLanguageName">Español</span>
+
+                        </span>
+
+                        <span class="language-arrow" aria-hidden="true">▼</span>
+                    </button>
+
+                    <div
+                        class="language-options"
+                        id="languageOptions"
+                        role="menu"
+                    >
+
+                        <button
+                            type="button"
+                            class="language-option"
+                            data-language="es"
+                            role="menuitem"
+                        >
+                            <img
+                                class="language-flag"
+                                src="https://flagcdn.com/w40/es.png"
+                                alt=""
+                            >
+                            <span>Español</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="language-option"
+                            data-language="pt"
+                            role="menuitem"
+                        >
+                            <img
+                                class="language-flag"
+                                src="https://flagcdn.com/w40/br.png"
+                                alt=""
+                            >
+                            <span>Português (Brasil)</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="language-option"
+                            data-language="en"
+                            role="menuitem"
+                        >
+                            <img
+                                class="language-flag"
+                                src="https://flagcdn.com/w40/gb.png"
+                                alt=""
+                            >
+                            <span>English</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="language-option"
+                            data-language="it"
+                            role="menuitem"
+                        >
+                            <img
+                                class="language-flag"
+                                src="https://flagcdn.com/w40/it.png"
+                                alt=""
+                            >
+                            <span>Italiano</span>
+                        </button>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteúdo principal -->
+
+    <main>
+
+        <!-- Introdução -->
+
+        <header class="intro">
+            <div class="container">
+
+                <div class="eyebrow" data-i18n="label">
+                    Colecciones Di Leone
+                </div>
+
+                <h1 data-i18n="title">
+                    El armario<br>italiano.
+                </h1>
+
+                <p data-i18n="text">
+                    Descubre prendas concebidas para unir tradición,
+                    sofisticación y personalidad. Haz clic en cualquier
+                    prenda para acceder a su página de producto.
+                </p>
+
+            </div>
+        </header>
+
+        <!-- Produtos -->
+
+        <div class="container">
+
+            <!-- Filtros -->
+
+            <div
+                class="filters d-flex flex-wrap justify-content-center gap-1"
+                id="filters"
+            >
+
+                <button
+                    class="filter-btn"
+                    data-filter="alfaiataria"
+                    data-i18n="tailoring"
+                >
+                    ALFAIATARIA
+                </button>
+
+                <button
+                    class="filter-btn"
+                    data-filter="polo"
+                    data-i18n="polo"
+                >
+                    POLO
+                </button>
+
+                <button
+                    class="filter-btn"
+                    data-filter="feminino"
+                    data-i18n="women"
+                >
+                    FEMININO
+                </button>
+
+                <button
+                    class="filter-btn"
+                    data-filter="inverno"
+                    data-i18n="winter"
+                >
+                    INVERNO
+                </button>
+
+                <button
+                    class="filter-btn"
+                    data-filter="linho"
+                    data-i18n="linen"
+                >
+                    LINHO
+                </button>
+
+            </div>
+
+            <!-- Grade de produtos: cards com o tamanho original -->
+
+            <div class="row g-4" id="products">
+
+                <!-- Produto 01: Camisa Roma - Alfaiataria -->
+
+                <div
+                    class="col-12 col-sm-6 col-lg-3 product"
+                    data-category="alfaiataria"
+                >
+                    <a class="product-card" href="camisa_roma.html">
+
+                        <div class="product-image">
+
+                            <span class="product-number">01</span>
+
+                            <span
+                                class="product-tag"
+                                data-i18n="tailoring"
+                            >
+                                Alfaiataria
+                            </span>
+
+                            <img
+                                src="imagem/Roma/camisa (2).jpeg"
+                                alt="Camisa Roma"
+                                data-i18n-alt="productAlt"
+                            >
+
+                        </div>
+
+                        <div class="product-info">
+
+                            <h3 data-i18n="productName">
+                                Camisa Roma
+                            </h3>
+
+                            <div
+                                class="category"
+                                data-i18n="tailoring"
+                            >
+                                Alfaiataria
+                            </div>
+
+                            <div class="price">€ 120,00</div>
+
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Produto 02: Camisa Polo -->
+
+                <div
+                    class="col-12 col-sm-6 col-lg-3 product"
+                    data-category="polo"
+                >
+                    <a class="product-card" href="camisa_polo_tricolor.html">
+
+                        <div class="product-image">
+
+                            <span class="product-number">02</span>
+
+                            <span
+                                class="product-tag"
+                                data-i18n="polo"
+                            >
+                                Polo
+                            </span>
+
+                            <img
+                                src="imagem/Tricolor/camisa_polo_tricolor_1.jpg"
+                                alt="Camisa Polo"
+                                data-i18n-alt="productPoloAlt"
+                            >
+
+                        </div>
+
+                        <div class="product-info">
+
+                            <h3 data-i18n="productPoloName">
+                                Camisa Polo - Tricolor
+                            </h3>
+
+                            <div
+                                class="category"
+                                data-i18n="polo"
+                            >
+                                Polo
+                            </div>
+
+                            <div class="price">€ 120,00</div>
+
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+
+    <footer>
+        <div class="container">
+
+            <div class="row g-5">
+
+                <div class="col-lg-5">
+
+                    <img
+                        src="logo-di-leone.png"
+                        alt="Di Leone"
+                        style="width: 210px"
+                    >
+
+                    <p class="mt-3" data-i18n="footer.description">
+                        Moda italiana, identidad y elegancia atemporal.
+                    </p>
+
+                </div>
+
+                <div class="col-6 col-lg-3">
+
+                    <h3 data-i18n="footer.navigation">Navegación</h3>
+
+                    <div class="d-flex flex-column gap-2 mt-3">
+
+                        <a href="home.html" data-i18n="nav.home">Inicio</a>
+
+                        <a href="colecoes.html" data-i18n="nav.collections">
+                            Colecciones
+                        </a>
+
+                        <a href="home.html#essencia" data-i18n="nav.essence">
+                            La esencia
+                        </a>
+
+                        <a href="home.html#contato" data-i18n="nav.contact">
+                            Contacto
+                        </a>
+
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-4">
+
+                    <h3 data-i18n="footer.contact">Contacto</h3>
+
+                    <div class="mt-3">
+
+                        <p class="mb-2">
+                            📧
+                            <a href="mailto:sildileonegenta@hotmail.com">
+                                sildileonegenta@hotmail.com
+                            </a>
+                        </p>
+
+                        <p class="mb-2">
+                            📱
+                            <a
+                                href="https://wa.me/34656817866"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                WhatsApp
+                            </a>
+                        </p>
+
+                        <p class="mb-2">
+                            📍
+                            <span data-i18n="footer.location">
+                                Vitoria-Gasteiz - España
+                            </span>
+                        </p>
+
+                        <p class="mb-0">
+                            ◎
+                            <a
+                                href="https://www.instagram.com/dileone_modaitaliana?utm_source=qr&stkn=enl0YW5wMWNobm9t"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Instagram
+                            </a>
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-line">
+                © 2026 Di Leone Moda Italiana.
+                <span data-i18n="footer.rights">
+                    Todos los derechos reservados.
+                </span>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Traduções e funcionalidades -->
+
+    <script>
+        const translations = {
+            es: {
+                pageTitle: "Di Leone — Colecciones",
+                topbar: "Elegancia italiana · tradición · autenticidad",
+
+                nav: {
+                    home: "Inicio",
+                    collections: "Colecciones",
+                    essence: "La esencia",
+                    contact: "Contacto"
+                },
+
+                label: "Colecciones Di Leone",
+                title: "El armario<br>italiano.",
+                text: "Descubre prendas concebidas para unir tradición, sofisticación y personalidad. Haz clic en cualquier prenda para acceder a su página de producto.",
+                tailoring: "ALFAIATERÍA",
+                polo: "Polo",
+                women: "Femenino",
+                winter: "Invierno",
+                linen: "Lino",
+
+                productTag: "Esencial",
+                productName: "Camisa Roma",
+                productCategory: "Alfaiatería",
+                productAlt: "Camisa Roma de Di Leone",
+                productPoloName: "Camisa Polo",
+                productPoloAlt: "Camisa Polo de Di Leone",
+
+                footer: {
+                    description: "Moda italiana, identidad y elegancia atemporal.",
+                    navigation: "Navegación",
+                    contact: "Contacto",
+                    location: "Vitoria-Gasteiz - España",
+                    rights: "Todos los derechos reservados."
+                }
+            },
+
+            pt: {
+                pageTitle: "Di Leone — Coleções",
+                topbar: "Elegância italiana · tradição · autenticidade",
+
+                nav: {
+                    home: "Início",
+                    collections: "Coleções",
+                    essence: "A essência",
+                    contact: "Contato"
+                },
+
+                label: "Coleções Di Leone",
+                title: "O guarda-roupa<br>italiano.",
+                text: "Descubra peças concebidas para unir tradição, sofisticação e personalidade. Clique em qualquer peça para acessar sua página de produto.",
+                tailoring: "ALFAIATARIA",
+                polo: "Polo",
+                women: "Feminino",
+                winter: "Inverno",
+                linen: "Linho",
+
+                productTag: "Essencial",
+                productName: "Camisa Roma",
+                productCategory: "Alfaiataria",
+                productAlt: "Camisa Roma da Di Leone",
+                productPoloName: "Camisa Polo",
+                productPoloAlt: "Camisa Polo da Di Leone",
+
+                footer: {
+                    description: "Moda italiana, identidade e elegância atemporal.",
+                    navigation: "Navegação",
+                    contact: "Contato",
+                    location: "Vitoria-Gasteiz - Espanha",
+                    rights: "Todos os direitos reservados."
+                }
+            },
+
+            en: {
+                pageTitle: "Di Leone — Collections",
+                topbar: "Italian elegance · tradition · authenticity",
+
+                nav: {
+                    home: "Home",
+                    collections: "Collections",
+                    essence: "The essence",
+                    contact: "Contact"
+                },
+
+                label: "Di Leone Collections",
+                title: "The Italian<br>wardrobe.",
+                text: "Discover pieces designed to unite tradition, sophistication and personality. Click any piece to access its product page.",
+                tailoring: "TAILORING",
+                polo: "Polo",
+                women: "Women",
+                winter: "Winter",
+                linen: "Linen",
+
+                productTag: "Essential",
+                productName: "Roma Shirt",
+                productCategory: "Tailoring",
+                productAlt: "Di Leone Roma shirt",
+                productPoloName: "Polo Shirt",
+                productPoloAlt: "Di Leone polo shirt",
+
+                footer: {
+                    description: "Italian fashion, identity and timeless elegance.",
+                    navigation: "Navigation",
+                    contact: "Contact",
+                    location: "Vitoria-Gasteiz - Spain",
+                    rights: "All rights reserved."
+                }
+            },
+
+            it: {
+                pageTitle: "Di Leone — Collezioni",
+                topbar: "Eleganza italiana · tradizione · autenticità",
+
+                nav: {
+                    home: "Home",
+                    collections: "Collezioni",
+                    essence: "L'essenza",
+                    contact: "Contatti"
+                },
+
+                label: "Collezioni Di Leone",
+                title: "Il guardaroba<br>italiano.",
+                text: "Scopri capi pensati per unire tradizione, raffinatezza e personalità. Clicca su un capo per accedere alla sua pagina prodotto.",
+                tailoring: "SARTORIA",
+                polo: "Polo",
+                women: "Donna",
+                winter: "Inverno",
+                linen: "Lino",
+
+                productTag: "Essenziale",
+                productName: "Camicia Roma",
+                productCategory: "Sartoria",
+                productAlt: "Camicia Roma di Di Leone",
+                productPoloName: "Polo",
+                productPoloAlt: "Polo di Di Leone",
+
+                footer: {
+                    description: "Moda italiana, identità ed eleganza senza tempo.",
+                    navigation: "Navigazione",
+                    contact: "Contatti",
+                    location: "Vitoria-Gasteiz - Spagna",
+                    rights: "Tutti i diritti riservati."
+                }
+            }
+        };
+
+        /* Dados dos idiomas */
+
+        const languageInfo = {
+            es: {
+                name: "Español",
+                flag: "https://flagcdn.com/w40/es.png"
+            },
+            pt: {
+                name: "Português (Brasil)",
+                flag: "https://flagcdn.com/w40/br.png"
+            },
+            en: {
+                name: "English",
+                flag: "https://flagcdn.com/w40/gb.png"
+            },
+            it: {
+                name: "Italiano",
+                flag: "https://flagcdn.com/w40/it.png"
+            }
+        };
+
+        /* Busca traduções por caminho */
+
+        function getTranslation(object, path) {
+            return path
+                .split(".")
+                .reduce(function (result, key) {
+                    return result && result[key];
+                }, object);
+        }
+
+        /* Altera o idioma da página */
+
+        function changeLanguage(language) {
+            const selectedLanguage = translations[language]
+                ? language
+                : "es";
+
+            const dictionary = translations[selectedLanguage];
+            const languageData = languageInfo[selectedLanguage];
+
+            document.documentElement.lang =
+                selectedLanguage === "pt"
+                    ? "pt-BR"
+                    : selectedLanguage;
+
+            document.querySelectorAll("[data-i18n]").forEach(function (element) {
+                const value = getTranslation(
+                    dictionary,
+                    element.dataset.i18n
+                );
+
+                if (value !== undefined) {
+                    element.innerHTML = value;
+                }
+            });
+
+            /* Atualiza atributos alt das imagens */
+
+            document.querySelectorAll("[data-i18n-alt]").forEach(function (element) {
+                const value = getTranslation(
+                    dictionary,
+                    element.dataset.i18nAlt
+                );
+
+                if (value !== undefined) {
+                    element.alt = value;
+                }
+            });
+
+            document.title = dictionary.pageTitle;
+
+            /* Atualiza bandeira e nome do idioma */
+
+            document.getElementById("currentLanguageFlag").src =
+                languageData.flag;
+
+            document.getElementById("currentLanguageName").textContent =
+                languageData.name;
+
+            /* Marca o idioma selecionado */
+
+            document.querySelectorAll(".language-option").forEach(function (option) {
+                const isActive =
+                    option.dataset.language === selectedLanguage;
+
+                option.classList.toggle("active", isActive);
+                option.setAttribute("aria-checked", String(isActive));
+            });
+
+            /* Salva a preferência do visitante */
+
+            try {
+                localStorage.setItem("diLeoneLanguage", selectedLanguage);
+            } catch (error) {
+                /* A página continua funcionando se o armazenamento estiver bloqueado. */
+            }
+        }
+
+        /* Seletor personalizado de idiomas */
+
+        const languageSelector = document.getElementById("languageSelector");
+        const languageButton = document.getElementById("languageButton");
+        const languageOptions = document.getElementById("languageOptions");
+        const languageOptionButtons = document.querySelectorAll(".language-option");
+
+        function closeLanguageMenu() {
+            languageOptions.classList.remove("show");
+            languageButton.setAttribute("aria-expanded", "false");
+        }
+
+        function toggleLanguageMenu() {
+            const isOpen = languageOptions.classList.contains("show");
+
+            languageOptions.classList.toggle("show", !isOpen);
+            languageButton.setAttribute("aria-expanded", String(!isOpen));
+        }
+
+        languageButton.addEventListener("click", function () {
+            toggleLanguageMenu();
+        });
+
+        languageOptionButtons.forEach(function (option) {
+            option.addEventListener("click", function () {
+                changeLanguage(option.dataset.language);
+                closeLanguageMenu();
+                languageButton.focus();
+            });
+        });
+
+        /* Fecha o menu ao clicar fora */
+
+        document.addEventListener("click", function (event) {
+            if (!languageSelector.contains(event.target)) {
+                closeLanguageMenu();
+            }
+        });
+
+        /* Fecha o menu com Escape */
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                closeLanguageMenu();
+            }
+        });
+
+        /* Idioma inicial: espanhol para novos visitantes */
+
+        let savedLanguage = "es";
+
+        try {
+            savedLanguage = localStorage.getItem("diLeoneLanguage") || "es";
+        } catch (error) {
+            savedLanguage = "es";
+        }
+
+        changeLanguage(savedLanguage);
+
+        /* Filtros dos produtos */
+
+        document.querySelectorAll(".filter-btn").forEach(function (button) {
+            button.addEventListener("click", function () {
+                document.querySelectorAll(".filter-btn").forEach(function (item) {
+                    item.classList.remove("active");
+                });
+
+                button.classList.add("active");
+
+                const filter = button.dataset.filter;
+
+                document.querySelectorAll(".product").forEach(function (product) {
+                    const matches = product.dataset.category === filter;
+
+                    product.style.display = matches ? "" : "none";
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
